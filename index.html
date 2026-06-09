@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bhanu Kumar × Sirion · Proof of Work</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+
+:root{
+  --bg:     #0B0D12;
+  --bg2:    #0F1219;
+  --bg3:    #141820;
+  --bg4:    #1A2030;
+  --card:   #111520;
+  --card2:  #161B28;
+  --line:   rgba(255,255,255,0.07);
+  --line2:  rgba(255,255,255,0.04);
+  --teal:   #14C9A4;
+  --teal2:  #0FAF8E;
+  --teal3:  rgba(20,201,164,0.12);
+  --teal4:  rgba(20,201,164,0.06);
+  --teal5:  rgba(20,201,164,0.03);
+  --amber:  #E8A030;
+  --amber2: rgba(232,160,48,0.12);
+  --amber3: rgba(232,160,48,0.06);
+  --red:    #E85050;
+  --red2:   rgba(232,80,80,0.10);
+  --green:  #3EC97A;
+  --green2: rgba(62,201,122,0.10);
+  --white:  #FFFFFF;
+  --off:    #E8EBF0;
+  --muted:  #8892A4;
+  --dim:    #4A5568;
+  --r:      6px;
+}
+
+html{scroll-behavior:smooth;scroll-padding-top:60px;}
+body{
+  background:var(--bg);color:var(--off);
+  font-family:'Inter',sans-serif;font-size:16px;line-height:1.72;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+
+/* READING BAR */
+.rbar{position:fixed;top:0;left:0;height:2px;width:0%;background:linear-gradient(90deg,var(--teal),var(--amber));z-index:1001;transition:width .08s linear;}
+
+/* NAV */
+nav{
+  position:sticky;top:0;z-index:900;
+  background:rgba(11,13,18,0.92);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--line);
+  padding:0 clamp(20px,5vw,72px);height:60px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.nav-brand{
+  font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:500;
+  color:var(--muted);letter-spacing:0.04em;white-space:nowrap;
+}
+.nav-brand span{color:var(--teal);}
+.nav-links{display:flex;gap:2px;align-items:center;}
+.nl{
+  font-size:12px;font-weight:500;color:var(--muted);
+  text-decoration:none;padding:6px 14px;border-radius:var(--r);
+  transition:color .18s,background .18s;white-space:nowrap;
+}
+.nl:hover{color:var(--off);background:rgba(255,255,255,0.05);}
+.nl.cta{background:var(--teal);color:#000;font-weight:600;margin-left:8px;}
+.nl.cta:hover{background:var(--teal2);color:#000;}
+.nav-hbg{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;background:none;border:none;}
+.nav-hbg span{display:block;width:22px;height:1.5px;background:var(--off);border-radius:2px;transition:all .3s;}
+.nav-hbg.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg);}
+.nav-hbg.open span:nth-child(2){opacity:0;}
+.nav-hbg.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg);}
+.mob-menu{
+  display:none;position:fixed;top:60px;left:0;right:0;
+  background:var(--bg2);border-bottom:1px solid var(--line);
+  padding:20px clamp(20px,5vw,72px);flex-direction:column;gap:4px;z-index:899;
+}
+.mob-menu a{font-size:15px;font-weight:500;color:var(--muted);text-decoration:none;padding:12px 0;border-bottom:1px solid var(--line2);}
+.mob-menu a:last-child{border-bottom:none;color:var(--teal);}
+.mob-menu.open{display:flex;}
+
+/* LAYOUT */
+.wrap{max-width:1140px;margin:0 auto;padding:0 clamp(20px,5vw,72px);}
+section{border-bottom:1px solid var(--line);padding:72px 0;}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .5s ease,transform .5s ease;}
+.reveal.in{opacity:1;transform:translateY(0);}
+
+/* HERO */
+.hero{
+  padding:88px clamp(20px,5vw,72px) 72px;
+  max-width:1140px;margin:0 auto;
+  border-bottom:1px solid var(--line);
+  position:relative;
+}
+.hero-eyebrow{
+  font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:500;
+  color:var(--teal);letter-spacing:0.10em;text-transform:uppercase;
+  margin-bottom:32px;display:flex;align-items:center;gap:10px;
+}
+.hero-eyebrow::before{content:'';display:block;width:28px;height:1px;background:var(--teal);}
+.hero h1{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:clamp(38px,5.5vw,72px);
+  font-weight:700;line-height:1.06;letter-spacing:-0.025em;
+  color:var(--white);max-width:800px;margin-bottom:28px;
+}
+.hero h1 em{font-style:italic;color:var(--teal);font-weight:300;}
+.hero-sub{
+  font-size:17px;line-height:1.75;color:var(--muted);
+  max-width:600px;margin-bottom:48px;font-weight:300;
+}
+.hero-sub strong{color:var(--off);font-weight:500;}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;}
+.btn-pri{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--teal);color:#000;font-size:13px;font-weight:600;
+  padding:10px 22px;border-radius:var(--r);text-decoration:none;
+  transition:background .18s;
+}
+.btn-pri:hover{background:var(--teal2);}
+.btn-sec{
+  display:inline-flex;align-items:center;gap:6px;
+  border:1px solid var(--line);color:var(--muted);font-size:13px;font-weight:500;
+  padding:10px 22px;border-radius:var(--r);text-decoration:none;
+  transition:border-color .18s,color .18s;
+}
+.btn-sec:hover{border-color:var(--muted);color:var(--off);}
+
+/* SECTION HEADER */
+.sec-label{
+  font-family:'JetBrains Mono',monospace;font-size:10.5px;font-weight:500;
+  color:var(--teal);letter-spacing:0.10em;text-transform:uppercase;
+  margin-bottom:16px;display:flex;align-items:center;gap:8px;
+}
+.sec-label::before{content:'';display:block;width:20px;height:1px;background:var(--teal);}
+.sec-title{
+  font-family:'Space Grotesk',sans-serif;font-size:clamp(24px,3vw,34px);
+  font-weight:600;color:var(--white);line-height:1.18;letter-spacing:-0.015em;
+  margin-bottom:14px;
+}
+.sec-title em{font-style:italic;color:var(--teal);font-weight:400;}
+.sec-sub{font-size:15px;color:var(--muted);line-height:1.72;max-width:580px;font-weight:300;}
+.sec-head{margin-bottom:52px;}
+
+/* CARDS */
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+.grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;}
+.card{
+  background:var(--card);border:1px solid var(--line);
+  border-radius:var(--r);padding:28px 30px;
+}
+.card:hover{border-color:rgba(255,255,255,0.12);transition:border-color .2s;}
+.card-label{
+  font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:500;
+  color:var(--teal);letter-spacing:0.08em;text-transform:uppercase;
+  margin-bottom:12px;
+}
+.card h4{
+  font-family:'Space Grotesk',sans-serif;font-size:17px;font-weight:600;
+  color:var(--white);margin-bottom:10px;line-height:1.3;letter-spacing:-0.01em;
+}
+.card p{font-size:14px;color:var(--muted);line-height:1.68;font-weight:300;}
+
+/* CALLOUT */
+.callout{
+  background:var(--teal4);border:1px solid rgba(20,201,164,0.15);
+  border-left:3px solid var(--teal);border-radius:var(--r);
+  padding:20px 24px;margin:32px 0;
+  font-size:14px;line-height:1.72;color:var(--off);
+}
+.callout strong{color:var(--teal);font-weight:600;}
+.callout-amber{
+  background:var(--amber3);border:1px solid rgba(232,160,48,0.15);
+  border-left:3px solid var(--amber);
+}
+.callout-amber strong{color:var(--amber);}
+
+/* MESSAGING AUDIT */
+.audit-shell{
+  background:var(--card);border:1px solid var(--line);
+  border-radius:var(--r);overflow:hidden;
+}
+.audit-tabs{
+  display:flex;border-bottom:1px solid var(--line);
+  overflow-x:auto;scrollbar-width:none;
+}
+.audit-tabs::-webkit-scrollbar{display:none;}
+.atab{
+  font-size:12px;font-weight:500;color:var(--muted);
+  padding:14px 22px;border:none;background:none;cursor:pointer;
+  white-space:nowrap;border-bottom:2px solid transparent;
+  transition:color .18s;font-family:'Inter',sans-serif;
+}
+.atab:hover{color:var(--off);}
+.atab.on{color:var(--teal);border-bottom-color:var(--teal);}
+.apanel{display:none;padding:32px;}
+.apanel.on{display:block;}
+.compare-row{
+  display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:16px;
+}
+.compare-box{
+  background:var(--bg3);border:1px solid var(--line);
+  border-radius:var(--r);padding:20px 22px;
+}
+.compare-box.current{border-color:rgba(232,80,80,0.25);background:var(--red2);}
+.compare-box.better{border-color:rgba(20,201,164,0.25);background:var(--teal5);}
+.compare-label{
+  font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:500;
+  letter-spacing:0.08em;text-transform:uppercase;margin-bottom:10px;
+}
+.compare-box.current .compare-label{color:var(--red);}
+.compare-box.better .compare-label{color:var(--teal);}
+.compare-box p{font-size:13.5px;line-height:1.68;color:var(--muted);}
+.compare-box.better p{color:var(--off);}
+.why-note{
+  font-size:13px;color:var(--muted);line-height:1.65;
+  margin-top:16px;padding-top:16px;border-top:1px solid var(--line);
+}
+.why-note strong{color:var(--off);font-weight:500;}
+
+/* ANALYST RELATIONS */
+.ar-timeline{margin-top:40px;}
+.ar-phase{
+  display:grid;grid-template-columns:160px 1fr;gap:0;
+  margin-bottom:0;
+}
+.ar-phase:not(:last-child){
+  border-bottom:1px solid var(--line);
+}
+.ar-left{
+  padding:28px 24px 28px 0;
+  border-right:1px solid var(--line);
+  display:flex;flex-direction:column;gap:8px;
+}
+.ar-phase-tag{
+  font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:500;
+  color:var(--teal);letter-spacing:0.08em;text-transform:uppercase;
+}
+.ar-phase-name{
+  font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:600;
+  color:var(--white);line-height:1.3;
+}
+.ar-right{padding:28px 0 28px 28px;}
+.ar-right h4{
+  font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:600;
+  color:var(--white);margin-bottom:10px;
+}
+.ar-right p{font-size:13.5px;line-height:1.68;color:var(--muted);}
+.ar-right ul{list-style:none;margin-top:12px;display:flex;flex-direction:column;gap:6px;}
+.ar-right ul li{
+  font-size:13px;color:var(--muted);padding-left:16px;position:relative;line-height:1.6;
+}
+.ar-right ul li::before{
+  content:'';position:absolute;left:0;top:9px;
+  width:5px;height:5px;border-radius:50%;background:var(--teal);
+}
+
+/* BADGE PILLS */
+.pill{
+  display:inline-flex;align-items:center;
+  font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:500;
+  letter-spacing:0.06em;text-transform:uppercase;
+  padding:4px 10px;border-radius:20px;margin:3px 3px 3px 0;
+}
+.pill-teal{background:var(--teal3);color:var(--teal);}
+.pill-amber{background:var(--amber2);color:var(--amber);}
+.pill-red{background:var(--red2);color:var(--red);}
+.pill-green{background:var(--green2);color:var(--green);}
+
+/* COMPETITIVE INTEL */
+.ci-table{width:100%;border-collapse:collapse;margin-top:24px;}
+.ci-table th{
+  font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:500;
+  color:var(--muted);letter-spacing:0.08em;text-transform:uppercase;
+  padding:12px 16px;border-bottom:1px solid var(--line);
+  background:var(--bg3);text-align:left;
+}
+.ci-table td{
+  padding:14px 16px;border-bottom:1px solid var(--line2);
+  font-size:13.5px;color:var(--muted);line-height:1.6;
+  vertical-align:top;
+}
+.ci-table tr:hover td{background:var(--bg3);}
+.ci-table td:first-child{
+  font-family:'Space Grotesk',sans-serif;font-weight:600;
+  color:var(--white);white-space:nowrap;
+}
+.ci-table .win{color:var(--green);font-size:11px;font-weight:600;}
+.ci-table .lose{color:var(--red);font-size:11px;font-weight:600;}
+.ci-table .neutral{color:var(--amber);font-size:11px;font-weight:600;}
+
+/* BUYER MAP */
+.buyer-tabs{display:flex;gap:8px;margin-bottom:28px;flex-wrap:wrap;}
+.btab{
+  font-size:12.5px;font-weight:500;color:var(--muted);
+  padding:8px 18px;border-radius:20px;border:1px solid var(--line);
+  cursor:pointer;background:none;transition:all .18s;font-family:'Inter',sans-serif;
+  white-space:nowrap;
+}
+.btab:hover{border-color:var(--muted);color:var(--off);}
+.btab.on{background:var(--teal);color:#000;border-color:var(--teal);font-weight:600;}
+.bpanel{display:none;}
+.bpanel.on{display:block;}
+.buyer-card{
+  background:var(--card);border:1px solid var(--line);
+  border-radius:var(--r);padding:32px;
+}
+.buyer-header{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;margin-bottom:28px;flex-wrap:wrap;}
+.buyer-title{font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:700;color:var(--white);letter-spacing:-0.01em;}
+.buyer-role{font-size:13px;color:var(--muted);margin-top:5px;font-weight:300;}
+.buyer-cols{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+.buyer-col h5{
+  font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:500;
+  color:var(--teal);letter-spacing:0.08em;text-transform:uppercase;
+  margin-bottom:12px;
+}
+.buyer-col ul{list-style:none;display:flex;flex-direction:column;gap:8px;}
+.buyer-col ul li{
+  font-size:13px;color:var(--muted);line-height:1.62;
+  padding-left:14px;position:relative;
+}
+.buyer-col ul li::before{
+  content:'';position:absolute;left:0;top:8px;
+  width:4px;height:4px;border-radius:50%;background:var(--muted);
+}
+.buyer-msg{
+  margin-top:24px;padding-top:24px;border-top:1px solid var(--line);
+  font-size:13.5px;color:var(--off);line-height:1.7;font-style:italic;
+  font-weight:300;
+}
+.buyer-msg strong{color:var(--teal);font-style:normal;font-weight:600;}
+
+/* POSITIONING BRIEF */
+.pos-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:32px;}
+.pos-card{
+  background:var(--card);border:1px solid var(--line);
+  border-radius:var(--r);padding:28px;
+}
+.pos-card h4{
+  font-family:'Space Grotesk',sans-serif;font-size:16px;font-weight:600;
+  color:var(--white);margin-bottom:12px;
+}
+.pos-card p{font-size:13.5px;color:var(--muted);line-height:1.7;}
+.pos-card .stat{
+  font-family:'Space Grotesk',sans-serif;font-size:32px;font-weight:700;
+  color:var(--teal);letter-spacing:-0.02em;margin-bottom:6px;display:block;
+}
+.pos-card .stat-label{font-size:12px;color:var(--muted);font-weight:300;display:block;margin-bottom:14px;}
+
+/* WORK SECTION */
+.work-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.wcard{
+  display:block;background:var(--card);border:1px solid var(--line);
+  border-radius:var(--r);padding:26px 28px;text-decoration:none;
+  transition:border-color .2s,background .2s;
+}
+.wcard:hover{border-color:rgba(20,201,164,0.3);background:var(--card2);}
+.wcard-tag{
+  font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:500;
+  color:var(--muted);letter-spacing:0.06em;text-transform:uppercase;
+  margin-bottom:12px;
+}
+.wcard h4{
+  font-family:'Space Grotesk',sans-serif;font-size:16px;font-weight:600;
+  color:var(--white);margin-bottom:10px;letter-spacing:-0.01em;
+}
+.wcard p{font-size:13px;color:var(--muted);line-height:1.68;font-weight:300;}
+.wcard .warr{
+  display:block;font-size:18px;color:var(--teal);margin-top:16px;
+  transition:transform .2s;
+}
+.wcard:hover .warr{transform:translateX(4px);}
+
+/* SIGNATURE */
+.sig{
+  padding:56px 0;display:flex;align-items:center;
+  justify-content:space-between;gap:32px;flex-wrap:wrap;
+}
+.sig-name{
+  font-family:'Space Grotesk',sans-serif;font-size:28px;font-weight:700;
+  color:var(--white);letter-spacing:-0.02em;margin-bottom:8px;
+}
+.sig-name span{color:var(--teal);}
+.sig-det{font-size:13px;color:var(--muted);line-height:1.8;font-family:'JetBrains Mono',monospace;}
+.sig-det a{color:var(--muted);text-decoration:none;}
+.sig-det a:hover{color:var(--teal);}
+.sig-btns{display:flex;gap:10px;flex-wrap:wrap;}
+.sbtn{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:13px;font-weight:600;padding:10px 22px;
+  border-radius:var(--r);text-decoration:none;transition:all .18s;
+}
+.sbtn.pri{background:var(--teal);color:#000;}
+.sbtn.pri:hover{background:var(--teal2);}
+.sbtn.ghost{border:1px solid var(--line);color:var(--muted);}
+.sbtn.ghost:hover{border-color:var(--muted);color:var(--off);}
+
+/* DIVIDER */
+.div-line{width:100%;height:1px;background:var(--line);margin:40px 0;}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .grid-2,.grid-3{grid-template-columns:1fr;}
+  .compare-row{grid-template-columns:1fr;}
+  .ar-phase{grid-template-columns:1fr;}
+  .ar-left{border-right:none;border-bottom:1px solid var(--line);padding:20px 0;}
+  .ar-right{padding:20px 0;}
+  .buyer-cols{grid-template-columns:1fr;}
+  .pos-grid{grid-template-columns:1fr;}
+  .work-grid{grid-template-columns:1fr;}
+  .ci-table{font-size:12.5px;}
+  .nav-links{display:none;}
+  .nav-hbg{display:flex;}
+}
+@media(max-width:600px){
+  section{padding:52px 0;}
+  .hero{padding:64px clamp(20px,5vw,72px) 52px;}
+  .buyer-header{flex-direction:column;gap:12px;}
+}
+</style>
+</head>
+<body>
+
+<div class="rbar" id="rbar"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">Bhanu Kumar <span>&times;</span> Sirion</div>
+  <div class="nav-links">
+    <a href="#messaging" class="nl">Messaging</a>
+    <a href="#ar" class="nl">Analyst Relations</a>
+    <a href="#ci" class="nl">Competitive Intel</a>
+    <a href="#buyers" class="nl">Buyer Map</a>
+    <a href="#positioning" class="nl">Positioning</a>
+    <a href="#work" class="nl">Other Work</a>
+    <a href="mailto:bhanukumar0902@gmail.com" class="nl cta">Get in touch</a>
+  </div>
+  <button class="nav-hbg" id="hbg" onclick="toggleMob()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="mob-menu" id="mob">
+  <a href="#messaging" onclick="closeMob()">Messaging Audit</a>
+  <a href="#ar" onclick="closeMob()">Analyst Relations</a>
+  <a href="#ci" onclick="closeMob()">Competitive Intel</a>
+  <a href="#buyers" onclick="closeMob()">Buyer Map</a>
+  <a href="#positioning" onclick="closeMob()">Positioning Brief</a>
+  <a href="#work" onclick="closeMob()">Other Work</a>
+  <a href="mailto:bhanukumar0902@gmail.com" onclick="closeMob()">Get in touch</a>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow">Proof of Work &nbsp;·&nbsp; Product Marketing Manager</div>
+  <h1>Sirion is already<br>the analyst's <em>first choice.</em><br>The market doesn't know it yet.</h1>
+  <p class="hero-sub">
+    Four consecutive Gartner MQ Leader placements. Highest on Ability to Execute in 2025. 
+    <strong>The analyst story is exceptional. The enterprise messaging hasn't caught up.</strong> 
+    Here's where I'd start.
+  </p>
+  <div class="hero-btns">
+    <a href="mailto:bhanukumar0902@gmail.com" class="btn-pri">
+      Get in touch
+      <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M2.5 6.5h8M7.5 3.5l3 3-3 3" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+    <a href="https://drive.google.com/file/d/1Ix8fktrj_WLn54-2lYDT8r3duQc2NJ1R/view" target="_blank" rel="noopener" class="btn-sec">Full resume &rarr;</a>
+  </div>
+</div>
+
+<!-- SECTION 1: MESSAGING AUDIT -->
+<section id="messaging">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-label">01 / Messaging Audit</div>
+      <h2 class="sec-title">The website leads with the award.<br><em>The buyer needs the answer.</em></h2>
+      <p class="sec-sub">Sirion's current enterprise messaging leans on analyst recognition to do positioning work. That's social proof, not differentiation. A CLO at a Fortune 500 firm doesn't evaluate CLM by looking at the MQ quadrant first. Here's what the homepage and category pages could do differently.</p>
+    </div>
+
+    <div class="callout reveal">
+      <strong>The core tension:</strong> Sirion is the highest-rated CLM platform in every major analyst evaluation, but the homepage opens with "Agentic AI" as the lead concept rather than the outcome that makes an enterprise buyer stop scrolling. Gartner recognition is the proof point, not the headline. The buyer's first question is: what specifically stops breaking when I switch to Sirion?
+    </div>
+
+    <div class="audit-shell reveal">
+      <div class="audit-tabs">
+        <button class="atab on" onclick="swAudit('home', this)">Homepage hero</button>
+        <button class="atab" onclick="swAudit('cat', this)">Category positioning</button>
+        <button class="atab" onclick="swAudit('ai', this)">AI narrative</button>
+        <button class="atab" onclick="swAudit('proof', this)">Proof points</button>
+      </div>
+
+      <div class="apanel on" id="ap-home">
+        <div class="compare-row">
+          <div class="compare-box current">
+            <div class="compare-label">Current direction</div>
+            <p>Opens with "agentic AI" and "conversational contracting experience" as the primary frame. The value is described at the capability layer: drafting, redlining, extraction, governance.</p>
+          </div>
+          <div class="compare-box better">
+            <div class="compare-label">Sharper alternative</div>
+            <p>Open with the problem the CLO or GC actually feels: contracts that take too long, expose too much risk, and produce no usable data post-signature. Then let the platform answer it.</p>
+          </div>
+        </div>
+        <div class="why-note">
+          <strong>Why this matters:</strong> Enterprise buyers aren't arriving at sirion.ai looking for an "agentic CLM platform." They're arriving because something in their contracting process is costing them time, money, or compliance exposure. The opening frame should name that problem before introducing the solution category. The current homepage assumes the buyer already accepts that CLM is the answer and just needs to pick a vendor. Many still need to be sold on the category first.
+        </div>
+      </div>
+
+      <div class="apanel" id="ap-cat">
+        <div class="compare-row">
+          <div class="compare-box current">
+            <div class="compare-label">Current direction</div>
+            <p>Sirion is positioned as "AI-native CLM" and "the world's leading agentic CLM platform" with emphasis on breadth across the full lifecycle. The differentiation is AI-first.</p>
+          </div>
+          <div class="compare-box better">
+            <div class="compare-label">Sharper alternative</div>
+            <p>Position Sirion as the system of record for enterprise contract intelligence, not just the tool that executes contracting tasks. Shift from process automation to business intelligence. The CLM category conversation has been about workflow. Sirion can own the insight layer.</p>
+          </div>
+        </div>
+        <div class="why-note">
+          <strong>Why this matters:</strong> Icertis and DocuSign CLM own significant share of the enterprise install base on workflow grounds. The unlock for displacement isn't "we also do workflow, but with AI." It's "your contracts are data, and Sirion turns that data into something your executive team can act on." That framing opens a conversation with procurement, finance, and the C-suite that workflow messaging cannot reach.
+        </div>
+      </div>
+
+      <div class="apanel" id="ap-ai">
+        <div class="compare-row">
+          <div class="compare-box current">
+            <div class="compare-label">Current direction</div>
+            <p>"Practitioner-grade AI agents trained by attorneys and subject matter experts." The AI narrative emphasizes expertise origin and agentic architecture. AskSirion is positioned as the conversational interface.</p>
+          </div>
+          <div class="compare-box better">
+            <div class="compare-label">Sharper alternative</div>
+            <p>Lead with what enterprise buyers need to hear about AI before they trust it: that it's explainable, that every action has an audit trail, and that the human stays in control. "Practitioner-grade" is a capability claim. "You can see every decision and override any of them" is a trust claim. Trust closes enterprise deals; capability wins demos.</p>
+          </div>
+        </div>
+        <div class="why-note">
+          <strong>Why this matters:</strong> General Counsel and CPOs at large enterprises are the economic buyers for CLM. Their primary objection to AI in legal and procurement workflows is liability: who's responsible when the AI makes a wrong call? The AskSirion narrative doesn't yet address that directly. A plain-language answer to "what happens when I disagree with the AI" is more persuasive to these buyers than agent architecture depth.
+        </div>
+      </div>
+
+      <div class="apanel" id="ap-proof">
+        <div class="compare-row">
+          <div class="compare-box current">
+            <div class="compare-label">Current direction</div>
+            <p>Sirion's proof points are analyst rankings (Gartner MQ #1, Forrester Wave Leader) and named customers (IBM, Coca-Cola, Citi). 7M+ contracts, $800B under management. These are used as social proof across the site.</p>
+          </div>
+          <div class="compare-box better">
+            <div class="compare-label">Sharper alternative</div>
+            <p>Layer in outcome-specific proof: not just "IBM trusts Sirion" but "IBM's legal team cut contract cycle time by X with Sirion." Named customers without named outcomes work for reassurance but don't drive urgency. The buyer needs to see themselves in the result, not just the logo wall.</p>
+          </div>
+        </div>
+        <div class="why-note">
+          <strong>Why this matters:</strong> Sirion already runs analyst relations well enough to hold the top Gartner spot for four consecutive years. But the analyst win doesn't automatically translate to pipeline. Outcome-specific proof points, tied to specific roles and workflows, give the sales team something concrete to drop into a CFO conversation or a legal ops evaluation. The proof points Sirion already has are excellent raw material; they just need to be translated into buyer language.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 2: ANALYST RELATIONS -->
+<section id="ar">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-label">02 / Analyst Relations Strategy</div>
+      <h2 class="sec-title">Already a consistent MQ Leader.<br><em>The program needs to compound.</em></h2>
+      <p class="sec-sub">Sirion's analyst recognition track record is stronger than most enterprise SaaS companies at this stage. The opportunity now is to build an AR function that does more than manage evaluation cycles. Here's how I'd structure it.</p>
+    </div>
+
+    <div class="callout callout-amber reveal">
+      <strong>Starting point:</strong> Sirion has Gartner MQ (Leader, 4 consecutive years), Forrester Wave (Leader), IDC MarketScape (Leader, Buy-side and Corporate Legal), and Spend Matters #1 overall CLM in Fall 2025. That's an unusually strong base. The AR program at this point should shift from earning recognition to leveraging it strategically across the buyer journey.
+    </div>
+
+    <div class="ar-timeline reveal">
+      <div class="ar-phase">
+        <div class="ar-left">
+          <div class="ar-phase-tag">Track 01</div>
+          <div class="ar-phase-name">Evaluation cycle management</div>
+        </div>
+        <div class="ar-right">
+          <h4>Owning the Gartner, Forrester, IDC, and Spend Matters cycles</h4>
+          <p>Each evaluation is a cross-functional project. I'd run these with a program management layer that tracks submission timelines, briefing prep, inquiry sessions, and executive preparation across Gartner MQ/Critical Capabilities, Forrester Wave, IDC MarketScape, and Spend Matters SolutionMap.</p>
+          <ul>
+            <li>Build a single briefing library that can be adapted for each evaluation's specific criteria and weighting, rather than building from scratch each cycle</li>
+            <li>Prepare executive teams with structured analyst briefing frameworks: agenda, key messages, demo flow, objection handling, and follow-up protocol</li>
+            <li>Track analyst weighting changes and scoring criteria shifts quarter over quarter to identify where Sirion's positioning needs to move proactively</li>
+            <li>For inquiry sessions: pre-load analysts with product roadmap context tied specifically to their research agenda, not just product updates</li>
+          </ul>
+        </div>
+      </div>
+      <div class="ar-phase">
+        <div class="ar-left">
+          <div class="ar-phase-tag">Track 02</div>
+          <div class="ar-phase-name">Proactive analyst engagement</div>
+        </div>
+        <div class="ar-right">
+          <h4>Staying on analysts' radar between evaluations</h4>
+          <p>AR programs that only engage during evaluation windows are reactive. The firms that consistently rank well maintain ongoing analyst relationships where the analyst understands the product direction before the formal submission arrives.</p>
+          <ul>
+            <li>Build a quarterly analyst engagement calendar with briefing targets per firm: Gartner (CLM, legal tech, procurement), Forrester (future of work, legal, procurement), IDC (buy-side, corporate legal), Spend Matters, and niche CLM/legal tech analysts</li>
+            <li>Map each analyst to a research agenda and tailor briefings to what they're specifically publishing and presenting at conferences</li>
+            <li>Establish a structured advisory channel where select analysts get early access to product direction in exchange for candid feedback on market positioning</li>
+            <li>Track analyst mentions in reports, conference presentations, and published research to capture any narrative drift early</li>
+          </ul>
+        </div>
+      </div>
+      <div class="ar-phase">
+        <div class="ar-left">
+          <div class="ar-phase-tag">Track 03</div>
+          <div class="ar-phase-name">AR to GTM pipeline</div>
+        </div>
+        <div class="ar-right">
+          <h4>Turning analyst recognition into sales enablement</h4>
+          <p>Analyst reports are reference-checked by enterprise buyers during the evaluation process. The goal is for the Sirion narrative in analyst reports to match the story Sirion's sales team is telling in live deals.</p>
+          <ul>
+            <li>Build an "analyst voice" asset library: quotes, report citations, and key findings that sales can use at each stage of the deal cycle, organized by buyer persona and objection type</li>
+            <li>Create an internal analyst intelligence digest (monthly or quarterly) that translates analyst research into actionable insights for product, sales, and marketing teams</li>
+            <li>Track how often analyst report citations appear in deal conversations and which citations are most influential at which deal stage</li>
+          </ul>
+        </div>
+      </div>
+      <div class="ar-phase">
+        <div class="ar-left">
+          <div class="ar-phase-tag">Track 04</div>
+          <div class="ar-phase-name">Niche and emerging coverage</div>
+        </div>
+        <div class="ar-right">
+          <h4>Beyond the major firms</h4>
+          <p>Spend Matters, Procurement Leaders, Global Trade Review, and vertical-specific analysts in financial services, pharma, and government procurement often have direct influence on shortlisting decisions in their respective segments. These audiences don't rely exclusively on Gartner.</p>
+          <ul>
+            <li>Map the analyst and influencer coverage in Sirion's top verticals: financial services, manufacturing, life sciences, and government/public sector</li>
+            <li>Build tailored briefing packs for segment-specific analysts that connect Sirion's capabilities to the specific compliance, risk, and workflow context of that vertical</li>
+            <li>Track shortlisting behavior in segment deals: where does Sirion come from in a buyer's consideration set, and which publications or analyst reports influenced that decision</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="div-line"></div>
+    <div class="callout reveal">
+      <strong>What I'd measure:</strong> Analyst engagement frequency by tier, share-of-voice in published CLM research, deal cycle data tracking analyst citation influence, ranking trajectory across evaluations (not just current position), and enterprise win rate in segments where analyst coverage is active.
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 3: COMPETITIVE INTEL -->
+<section id="ci">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-label">03 / Competitive Intelligence</div>
+      <h2 class="sec-title">The category is consolidating.<br><em>Position before it settles.</em></h2>
+      <p class="sec-sub">CLM is moving from a workflow tool category to a contract intelligence infrastructure category. The vendors who anchor that new frame early will own the market definition. Here's how I'd structure CI to support that positioning shift.</p>
+    </div>
+
+    <div class="callout reveal">
+      <strong>The structural dynamic:</strong> Icertis and DocuSign CLM hold significant enterprise install base. Ironclad is strong in mid-market legal workflows. The AI wave is now giving every vendor a "we're AI-native too" story. Sirion's CI program needs to keep that positioning honest in the market, especially in analyst briefings and live deal conversations where those claims get stress-tested.
+    </div>
+
+    <div class="reveal" style="overflow-x:auto;">
+      <table class="ci-table">
+        <thead>
+          <tr>
+            <th>Competitor</th>
+            <th>Positioning anchor</th>
+            <th>Common objection Sirion faces</th>
+            <th>Sirion counter</th>
+            <th>Where Sirion wins</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Icertis</td>
+            <td>Enterprise governance, compliance, long-term contract management at scale. Deep integration with SAP and Microsoft ecosystems.</td>
+            <td>"We already have Icertis. Why switch?"</td>
+            <td>Icertis is strong at storing and governing contracts. Sirion's agents actively work on them: drafting, redlining, risk detection, obligation management. The comparison isn't archive vs archive; it's static governance vs operational intelligence.</td>
+            <td><span class="win">WINS</span> AI capability depth, post-signature intelligence, analyst rankings</td>
+          </tr>
+          <tr>
+            <td>Ironclad</td>
+            <td>Legal team collaboration, modern UX, fast pre-signature workflows. Popular in mid-market and tech sector legal teams.</td>
+            <td>"Our legal team loves Ironclad's interface."</td>
+            <td>Ironclad is genuinely strong at pre-signature. Sirion handles the full lifecycle, especially post-signature where most contract value is either realized or lost. Legal ops teams managing 1,000+ contracts discover the gap when they try to answer the question: "What are we actually on the hook for?"</td>
+            <td><span class="win">WINS</span> Full lifecycle, enterprise scale, post-signature governance</td>
+          </tr>
+          <tr>
+            <td>DocuSign CLM</td>
+            <td>Rides the DocuSign brand for eSign adoption. Strong workflow automation in Salesforce-adjacent environments.</td>
+            <td>"DocuSign already handles our contracts."</td>
+            <td>DocuSign CLM is eSignature plus workflow. Sirion is contract intelligence at scale: extraction, risk scoring, obligation tracking, and agentic drafting across 100+ languages. Buyers conflate the eSign tool with CLM; the job is to separate that frame in the buyer's mind before the evaluation starts.</td>
+            <td><span class="win">WINS</span> AI capability, multi-language, complex enterprise workflows</td>
+          </tr>
+          <tr>
+            <td>Agiloft</td>
+            <td>No-code configurability, compliance-heavy workflows, flexible governance. Strong in procurement and public sector.</td>
+            <td>"Agiloft can be configured exactly to our process."</td>
+            <td>Configurability is a selling point until implementation. Agiloft's flexibility often means the product is only as good as the implementation partner and the internal team maintaining config. Sirion's AI agents deliver value out-of-the-box with minimal configuration burden, which matters for teams that don't have a dedicated CLM admin.</td>
+            <td><span class="win">WINS</span> Time-to-value, AI quality, analyst recognition</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="div-line"></div>
+
+    <div class="grid-2 reveal">
+      <div class="card">
+        <div class="card-label">CI Infrastructure</div>
+        <h4>What I'd build and maintain</h4>
+        <p>A competitive intelligence repository that tracks competitor positioning, product launches, pricing signals, funding, and analyst narrative changes in real time. Organized by competitor and by deal stage: awareness, evaluation, shortlist, and live deal. Updated on a regular cadence with a quarterly summary for leadership and a weekly brief for sales.</p>
+        <div style="margin-top:16px;display:flex;flex-wrap:wrap;">
+          <span class="pill pill-teal">Battlecards</span>
+          <span class="pill pill-teal">Win/loss analysis</span>
+          <span class="pill pill-teal">Competitive dossiers</span>
+          <span class="pill pill-amber">Analyst narrative tracking</span>
+          <span class="pill pill-amber">Pricing signal monitoring</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-label">Win/Loss Program</div>
+        <h4>Closing the feedback loop</h4>
+        <p>Win/loss data is the highest-signal input for both messaging and competitive positioning. I'd structure a win/loss analysis program with post-deal interviews (not just CRM notes), covering: what triggered the evaluation, who else was on the shortlist, what almost lost the deal, what closed it, and where Sirion's positioning landed vs expectations. Reported quarterly to product, sales, and marketing.</p>
+        <div style="margin-top:16px;display:flex;flex-wrap:wrap;">
+          <span class="pill pill-teal">Post-deal interviews</span>
+          <span class="pill pill-teal">Objection pattern analysis</span>
+          <span class="pill pill-amber">Product feedback loop</span>
+          <span class="pill pill-red">Loss reason taxonomy</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 4: BUYER MAP -->
+<section id="buyers">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-label">04 / Buyer Map</div>
+      <h2 class="sec-title">Three buyers. Three different<br><em>reasons to say yes.</em></h2>
+      <p class="sec-sub">Enterprise CLM deals rarely have a single decision-maker. At a Fortune 500, the CLO, CPO, and CFO all have a stake in whether a CLM platform gets purchased. Each one evaluates it through a different lens. Messaging that addresses all three doesn't resonate with any of them.</p>
+    </div>
+
+    <div class="buyer-tabs reveal">
+      <button class="btab on" onclick="swBuyer('clm', this)">General Counsel / CLO</button>
+      <button class="btab" onclick="swBuyer('cpo', this)">Chief Procurement Officer</button>
+      <button class="btab" onclick="swBuyer('cfo', this)">CFO / Finance Lead</button>
+    </div>
+
+    <div class="bpanel on" id="bp-clm">
+      <div class="buyer-card">
+        <div class="buyer-header">
+          <div>
+            <div class="buyer-title">The General Counsel / CLO</div>
+            <div class="buyer-role">Head of Legal at a large enterprise. Owns contract strategy, risk governance, and legal ops budget.</div>
+          </div>
+          <div>
+            <span class="pill pill-amber">Economic buyer</span>
+            <span class="pill pill-teal">Gartner reader</span>
+          </div>
+        </div>
+        <div class="buyer-cols">
+          <div class="buyer-col">
+            <h5>What they're worried about</h5>
+            <ul>
+              <li>Contracts taking 3-4 weeks to negotiate when the business needs 3-4 days</li>
+              <li>No visibility into post-signature obligations until something goes wrong</li>
+              <li>AI tools that create liability: who's responsible when the AI misses a risk clause?</li>
+              <li>Legacy CLM systems that legal ops teams refuse to use because the UX is too poor</li>
+              <li>Demonstrating ROI on legal technology investment to the CFO</li>
+            </ul>
+          </div>
+          <div class="buyer-col">
+            <h5>What they need to hear from Sirion</h5>
+            <ul>
+              <li>Sirion's agents are trained by attorneys; every recommendation has an explainable basis</li>
+              <li>Human review stays in the loop at every stage; the AI doesn't commit without authorization</li>
+              <li>Post-signature governance catches obligation drift before it becomes a compliance event</li>
+              <li>IBM's GC team uses it; Gartner calls it the top platform in ability to execute</li>
+              <li>Concrete cycle time reduction: "contracts that took days now take hours" with specifics</li>
+            </ul>
+          </div>
+        </div>
+        <div class="buyer-msg">
+          <strong>The line that lands:</strong> "Your legal team is spending expert time on tasks that don't require expertise. Sirion handles the extraction, the risk flagging, the first draft, and the obligation tracking so your team focuses on the decisions that actually require judgment."
+        </div>
+      </div>
+    </div>
+
+    <div class="bpanel" id="bp-cpo">
+      <div class="buyer-card">
+        <div class="buyer-header">
+          <div>
+            <div class="buyer-title">The Chief Procurement Officer</div>
+            <div class="buyer-role">Owns supplier relationships, vendor contracts, and procurement tech stack. Manages risk across the supply chain.</div>
+          </div>
+          <div>
+            <span class="pill pill-amber">Key champion</span>
+            <span class="pill pill-teal">Spend Matters reader</span>
+          </div>
+        </div>
+        <div class="buyer-cols">
+          <div class="buyer-col">
+            <h5>What they're worried about</h5>
+            <ul>
+              <li>Supplier contracts that don't reflect what was actually negotiated at the category level</li>
+              <li>No scalable way to track what 500+ supplier contracts say about price escalation, SLAs, or termination rights</li>
+              <li>Approval cycles that slow down procurement when urgency is high</li>
+              <li>Compliance risk in regulated verticals where contract language needs to match procurement policy</li>
+              <li>Proving procurement's contribution to cost savings and risk reduction to the CFO</li>
+            </ul>
+          </div>
+          <div class="buyer-col">
+            <h5>What they need to hear from Sirion</h5>
+            <ul>
+              <li>Automated extraction across all supplier contracts: price, SLA, termination, and escalation clauses at scale</li>
+              <li>Sirion manages relationships with 1M+ suppliers and customers across Fortune 500 clients</li>
+              <li>Obligation tracking catches non-performance before it becomes a disputed invoice</li>
+              <li>Spend Matters ranked Sirion #1 in CLM for four consecutive periods</li>
+              <li>Handles 100+ languages: relevant for global supply chains with regional contracts</li>
+            </ul>
+          </div>
+        </div>
+        <div class="buyer-msg">
+          <strong>The line that lands:</strong> "You negotiated favorable terms with your top 50 suppliers. Sirion tells you whether those terms are actually in the contracts, whether they're being met, and where you have leverage to renegotiate at renewal."
+        </div>
+      </div>
+    </div>
+
+    <div class="bpanel" id="bp-cfo">
+      <div class="buyer-card">
+        <div class="buyer-header">
+          <div>
+            <div class="buyer-title">CFO / Finance Leadership</div>
+            <div class="buyer-role">Controls technology investment decisions. Cares about cost, risk exposure, and measurable return. Often a veto-holder, rarely a champion.</div>
+          </div>
+          <div>
+            <span class="pill pill-red">Veto risk</span>
+            <span class="pill pill-amber">ROI focus</span>
+          </div>
+        </div>
+        <div class="buyer-cols">
+          <div class="buyer-col">
+            <h5>What they're worried about</h5>
+            <ul>
+              <li>CLM as another enterprise software project that takes 18 months to implement and never reaches full adoption</li>
+              <li>Contract value leakage: revenue left uncaptured because obligations aren't being tracked</li>
+              <li>Compliance exposure that becomes a fine or a legal dispute</li>
+              <li>Enterprise AI tools that create liability without audit trails</li>
+              <li>Whether the ROI story the legal team pitched will actually materialize</li>
+            </ul>
+          </div>
+          <div class="buyer-col">
+            <h5>What they need to hear from Sirion</h5>
+            <ul>
+              <li>The 8.6% contract value leakage figure is an industry-recognized benchmark; Sirion's obligation tracking directly addresses it</li>
+              <li>Sirion manages $800B in contract value across its customer base, with IBM, Coca-Cola, and Citi on the list</li>
+              <li>Every AI action has an audit trail; the CFO is not taking on undocumented AI liability</li>
+              <li>Time-to-value is measured in weeks, not months, for core use cases like contract extraction and search</li>
+              <li>Gartner MQ #1 in Ability to Execute: the platform that delivers, not just promises</li>
+            </ul>
+          </div>
+        </div>
+        <div class="buyer-msg">
+          <strong>The line that lands:</strong> "Industry research estimates 8-9% of contract value leaks post-signature due to missed obligations, untracked renewals, and SLA drift. Sirion's post-signature governance is specifically built to close that gap. For a company managing $2B in supplier spend, that's not a tool cost; it's a business case."
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 5: POSITIONING BRIEF -->
+<section id="positioning">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-label">05 / GTM Positioning Brief</div>
+      <h2 class="sec-title">From "agentic CLM platform"<br>to <em>contract intelligence infrastructure.</em></h2>
+      <p class="sec-sub">The CLM market is in the middle of a category redefinition. The vendors who own the new category framing will set the evaluation criteria for the next generation of enterprise procurement decisions. Here's where Sirion has a real window.</p>
+    </div>
+
+    <div class="callout reveal">
+      <strong>The opportunity:</strong> Every CLM vendor now says "AI-native." That's table stakes, not a position. Sirion's actual differentiation is that it combines the deepest AI capability in the category with the longest track record of enterprise deployment. That combination, depth plus trust, is what "contract intelligence infrastructure" means. It's a positioning move that Icertis and Ironclad cannot credibly make simultaneously.
+    </div>
+
+    <div class="pos-grid reveal">
+      <div class="pos-card">
+        <span class="stat">4×</span>
+        <span class="stat-label">Consecutive Gartner MQ Leader placements (2022-2025)</span>
+        <h4>The proof point that unlocks credibility</h4>
+        <p>No CLM vendor has a more consistent analyst recognition track record. This isn't a feature claim; it's a market signal. For enterprise buyers who use analyst research to shortlist vendors, Sirion's trajectory is a differentiated asset. The positioning job is to make sure that asset shows up in the buyer's research before the vendor comparison starts.</p>
+      </div>
+      <div class="pos-card">
+        <span class="stat">$800B</span>
+        <span class="stat-label">In contract value managed across the Sirion customer base</span>
+        <h4>Scale as a positioning claim, not just a stat</h4>
+        <p>Most CLM vendors cite customer count or contract volume. $800B in managed contract value is a different framing: it says Sirion's AI has been calibrated against the most complex enterprise contracting scenarios at the world's largest companies. That's the training data advantage that a newer AI-native CLM tool cannot replicate.</p>
+      </div>
+      <div class="pos-card">
+        <span class="stat">98%</span>
+        <span class="stat-label">Customers willing to recommend (Gartner Voice of the Customer 2026)</span>
+        <h4>The trust proof that closes the CFO conversation</h4>
+        <p>Enterprise software at scale rarely achieves 98% recommendation rates. This number, combined with 123 reviews and a 4.9/5 overall rating, is the risk-reduction proof point for a CFO who's been burned by enterprise software projects before. "Other CFOs at companies like yours signed off on this" is an underutilized asset in the current messaging.</p>
+      </div>
+      <div class="pos-card">
+        <span class="stat">#1</span>
+        <span class="stat-label">Across all four CLM Use Cases in Gartner Critical Capabilities 2024 and 2025</span>
+        <h4>The message for the evaluation stage</h4>
+        <p>When an enterprise buyer is deep in a CLM evaluation and comparing vendors side by side, the Critical Capabilities ranking is more useful than the MQ position. It tells them: Sirion doesn't just lead the overall category, it scores highest in the specific use cases you're evaluating for. That's a message for the shortlist stage, not the awareness stage.</p>
+      </div>
+    </div>
+
+    <div class="div-line"></div>
+
+    <div class="grid-2 reveal">
+      <div class="card">
+        <div class="card-label">Narrative architecture</div>
+        <h4>How the three messages stack</h4>
+        <p style="margin-bottom:14px;">Awareness: "Your contracts are your most underutilized data asset." Contracts govern obligations, commitments, and risk across every function. Most enterprises can't tell you what their top 50 supplier contracts actually say right now.</p>
+        <p style="margin-bottom:14px;">Consideration: "Sirion turns that data into operational intelligence." Not just storage and workflow, but active extraction, risk detection, obligation tracking, and AI-assisted drafting at the scale Fortune 500 companies actually operate at.</p>
+        <p>Decision: "The most trusted CLM platform in the market, by every measure that matters to your evaluation." Four-year Gartner Leader, #1 Critical Capabilities, 98% recommendation rate, $800B under management.</p>
+      </div>
+      <div class="card">
+        <div class="card-label">Vertical priority framing</div>
+        <h4>Where the positioning lands hardest</h4>
+        <p style="margin-bottom:14px;"><strong style="color:var(--teal);">Financial services:</strong> Regulatory contract exposure is existential. A CLM that actively monitors obligation compliance and creates audit trails has a direct risk-reduction ROI story that finance and compliance teams respond to.</p>
+        <p style="margin-bottom:14px;"><strong style="color:var(--teal);">Life sciences and pharma:</strong> Supplier contracts in regulated manufacturing have zero tolerance for clause drift. The AI extraction and deviation detection capability maps directly to this buyer's primary concern.</p>
+        <p><strong style="color:var(--teal);">Technology and telecom:</strong> High contract velocity, complex commercial structures, and international operations make the multi-language capability and agentic drafting speed extremely relevant to general counsel and commercial legal teams.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 6: OTHER RELEVANT WORK -->
+<section id="work" style="border-bottom:none;">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-label">06 / Other Relevant Work</div>
+      <h2 class="sec-title">Previous work, selected<br>for <em>direct relevance.</em></h2>
+      <p class="sec-sub">Five projects, chosen because the core challenge in each maps to something specific in Sirion's market: regulated enterprise buyers, analyst-driven evaluation cycles, AI trust objections, and multi-buyer positioning.</p>
+    </div>
+
+    <div class="work-grid reveal">
+      <a href="https://bhanuexcalibur.github.io/Veeva/" class="wcard" target="_blank" rel="noopener">
+        <div class="wcard-tag">Full PoW &nbsp;·&nbsp; Enterprise SaaS / Regulated vertical</div>
+        <h4>Veeva Systems: Proof of Work</h4>
+        <p>Messaging audit and GTM work for the dominant CLM and commercial platform in life sciences. The structural parallel is direct: a market leader in a compliance-heavy vertical whose buyers treat regulatory audit trails as the primary evaluation criterion. The AI trust objection in this PoW is the same objection Sirion's sales team faces with GC and compliance buyers.</p>
+        <span class="warr">&rarr;</span>
+      </a>
+      <a href="https://bhanuexcalibur.github.io/Deltek/" class="wcard" target="_blank" rel="noopener">
+        <div class="wcard-tag">Full PoW &nbsp;·&nbsp; Enterprise B2B SaaS / Multi-buyer deal cycle</div>
+        <h4>Deltek: Proof of Work</h4>
+        <p>GTM brief, buyer map, and competitive positioning for an enterprise SaaS platform with a three-buyer deal cycle: CFO, project manager, and compliance officer. The challenge of building messaging that works across all three without diluting any of them is the same challenge Sirion faces with the CLO, CPO, and CFO buyer set.</p>
+        <span class="warr">&rarr;</span>
+      </a>
+      <a href="https://bhanuexcalibur.github.io/Canonical/" class="wcard" target="_blank" rel="noopener">
+        <div class="wcard-tag">Full PoW &nbsp;·&nbsp; Enterprise B2B SaaS / Technical AI positioning</div>
+        <h4>Canonical: Proof of Work</h4>
+        <p>GTM brief for Ubuntu Core and Ubuntu Pro for Devices in an enterprise setting where AI capability claims need to be grounded in technical specificity to be credible. The challenge of differentiating a technically superior product in a category where every vendor now claims AI-native capability maps directly to Sirion's competitive positioning problem.</p>
+        <span class="warr">&rarr;</span>
+      </a>
+      <a href="https://bhanuexcalibur.github.io/ChargeBee/" class="wcard" target="_blank" rel="noopener">
+        <div class="wcard-tag">Full PoW &nbsp;·&nbsp; B2B SaaS / Finance buyer positioning</div>
+        <h4>Chargebee: Proof of Work</h4>
+        <p>Persona-driven messaging and GTM strategy for an enterprise billing platform where the CFO and finance lead are the primary economic buyers. The finance buyer language, ROI framing, and risk reduction messaging developed here translates directly to the CFO conversation in enterprise CLM deals.</p>
+        <span class="warr">&rarr;</span>
+      </a>
+      <a href="https://bhanuexcalibur.github.io/Continuous/" class="wcard" target="_blank" rel="noopener">
+        <div class="wcard-tag">Full PoW &nbsp;·&nbsp; B2B SaaS / Analyst relations and market positioning</div>
+        <h4>Continuous: Proof of Work</h4>
+        <p>Market positioning and messaging strategy for a B2B SaaS platform competing for analyst mindshare in a category where larger, better-known vendors dominate. The exercise of building an AR-aware positioning strategy for a company that needs to earn its analyst ranking, rather than defend an existing one, provides a useful complement to the Sirion context.</p>
+        <span class="warr">&rarr;</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- SIGNATURE -->
+<div class="wrap">
+  <div class="sig reveal">
+    <div>
+      <div class="sig-name">Bhanu <span>Kumar</span></div>
+      <div class="sig-det">
+        <a href="mailto:bhanukumar0902@gmail.com">bhanukumar0902@gmail.com</a><br>
+        <a href="https://linkedin.com/in/bhanuexcalibur" target="_blank" rel="noopener">LinkedIn</a>
+        &nbsp;·&nbsp;
+        <a href="https://x.com/excaliburbhanu" target="_blank" rel="noopener">X / Twitter</a>
+      </div>
+    </div>
+    <div class="sig-btns">
+      <a class="sbtn pri" href="mailto:bhanukumar0902@gmail.com">
+        Get in touch
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M2.5 6.5h8M7.5 3.5l3 3-3 3" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a class="sbtn ghost" href="https://drive.google.com/file/d/1Ix8fktrj_WLn54-2lYDT8r3duQc2NJ1R/view" target="_blank" rel="noopener">Full resume &rarr;</a>
+    </div>
+  </div>
+</div>
+
+<script>
+/* READING BAR */
+window.addEventListener('scroll', function(){
+  var h = document.documentElement;
+  var pct = (h.scrollTop || document.body.scrollTop) / (h.scrollHeight - h.clientHeight) * 100;
+  document.getElementById('rbar').style.width = pct + '%';
+});
+
+/* REVEAL */
+var io = new IntersectionObserver(function(entries){
+  entries.forEach(function(e){ if(e.isIntersecting) e.target.classList.add('in'); });
+}, {threshold: 0.07});
+document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+
+/* NAV TOGGLE */
+function toggleMob(){
+  document.getElementById('mob').classList.toggle('open');
+  document.getElementById('hbg').classList.toggle('open');
+}
+function closeMob(){
+  document.getElementById('mob').classList.remove('open');
+  document.getElementById('hbg').classList.remove('open');
+}
+
+/* MESSAGING AUDIT TABS */
+function swAudit(id, btn){
+  document.querySelectorAll('.apanel').forEach(function(p){ p.classList.remove('on'); });
+  document.querySelectorAll('.atab').forEach(function(b){ b.classList.remove('on'); });
+  document.getElementById('ap-'+id).classList.add('on');
+  btn.classList.add('on');
+}
+
+/* BUYER MAP TABS */
+function swBuyer(id, btn){
+  document.querySelectorAll('.bpanel').forEach(function(p){ p.classList.remove('on'); });
+  document.querySelectorAll('.btab').forEach(function(b){ b.classList.remove('on'); });
+  document.getElementById('bp-'+id).classList.add('on');
+  btn.classList.add('on');
+}
+</script>
+</body>
+</html>
